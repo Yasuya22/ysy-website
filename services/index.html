@@ -169,4 +169,17 @@ setTimeout(function(){els.forEach(function(el){if(!el.classList.contains('in')&&
 <div style="margin-top:30px"><div class="paybox"><div><span>完全前払い制</span><b style="color:var(--ink);font-size:18px">ご依頼確定後にお支払い</b><small>お支払いの確認後に制作スタート</small></div><div><span>期間限定キャンペーン</span><b>10%OFF</b><small>2026年12月31日までのご依頼</small></div><div><span>安心のサポート</span><b style="color:var(--ink);font-size:18px">修正2回まで無料</b><small>納品後30日間の不具合対応</small></div></div>
 <p class="pnote">※表示価格はすべて税抜です（カッコ内は税込）。各種割引の併用は原則できません。クレジットカード（国内発行カード・Visa・Mastercard・American Express・UnionPay・JCB・Discover・Diners Club）・Apple Pay・Google Pay・銀行振込（海外口座からも可）に対応。対面ならiD・QUICPay・交通系IC・d払い・au PAYも使えます。</p></div></div></section>
 <footer><div><a href="/">YSY総合サービス トップ</a><a href="/profile/">代表紹介</a><a href="/pay/">お支払い</a><a href="/legal/">特定商取引法に基づく表記</a></div>© 2026 YSY総合サービス（町田・中野）</footer>
-<nav class="sticky" aria-label="お問い合わせ"><a class="l cv-line" href="https://line.me/R/ti/p/@ysy_service" target="_blank" rel="noopener">LINE相談</a><a class="t cv-tel" href="tel:08055260047">電話する</a><a class="m" href="/#sos">フォーム</a></nav></body></html>
+<nav class="sticky" aria-label="お問い合わせ"><a class="l cv-line" href="https://line.me/R/ti/p/@ysy_service" target="_blank" rel="noopener">LINE相談</a><a class="t cv-tel" href="tel:08055260047">電話する</a><a class="m" href="/#sos">フォーム</a></nav><script id="ysy-stats">(function(){try{
+var U='https://wwurulppgxqhdhakryxv.supabase.co/rest/v1/ysy_pageviews',K='sb_publishable_RTjzMKVTthe8TQYWp05j2w_h3Hie4eR';
+var h=location.hostname;if(!/ysy-service\.com$/.test(h))return;
+var q=location.search;try{if(/[?&]notrack=1/.test(q))localStorage.setItem('ysy_notrack','1');if(/[?&]notrack=0/.test(q))localStorage.removeItem('ysy_notrack');if(localStorage.getItem('ysy_notrack'))return}catch(e){}
+if(navigator.webdriver)return;
+var vid='';try{vid=localStorage.getItem('ysy_vid');if(!vid){vid=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('ysy_vid',vid)}}catch(e){}
+var m=q.match(/[?&]utm_source=([^&]+)/),r='',src='direct';try{r=document.referrer?new URL(document.referrer).hostname:''}catch(e){}
+if(m)src=decodeURIComponent(m[1]).slice(0,40);else if(r&&r.indexOf('ysy-service.com')<0){src=/instagram/.test(r)?'instagram':/line\.me|lin\.ee/.test(r)?'line':/google\./.test(r)?'google':/yahoo\./.test(r)?'yahoo':/bing\./.test(r)?'bing':/tiktok/.test(r)?'tiktok':/facebook|fb\./.test(r)?'facebook':/t\.co$|twitter|x\.com/.test(r)?'x':'other'}else if(r)src='internal';
+var w=Math.min(screen.width||innerWidth,innerWidth||9999),dev=w<700?'sp':w<1100?'tab':'pc';
+function send(ev){try{fetch(U,{method:'POST',keepalive:true,headers:{'apikey':K,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({path:location.pathname.slice(0,200),ref:r.slice(0,120)||null,src:src,device:dev,vid:vid.slice(0,40),lang:(document.documentElement.lang||'').slice(0,8),ev:ev})}).catch(function(){})}catch(e){}}
+send('view');
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var hr=a.getAttribute('href')||'';if(/^tel:/.test(hr))send('tel');else if(/lin\.ee|line\.me/.test(hr))send('line')},true);
+document.addEventListener('submit',function(e){if(e.target&&e.target.tagName==='FORM'&&e.target.querySelector('input[type=email],textarea'))send('form')},true);
+}catch(e){}})();</script></body></html>
