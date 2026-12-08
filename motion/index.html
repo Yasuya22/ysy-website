@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>YSY MOTION｜動くホームページの見本｜YSY総合サービス</title>
+<meta name="description" content="スクロールで粒子が形を変え、写真が流れ、文字が浮かび上がる。YSY総合サービスが作る「動くホームページ」の見本サイトです。">
+<meta property="og:title" content="YSY MOTION — 動くホームページの見本">
+<meta property="og:description" content="スクロールで世界が動き出す。YSY総合サービスのモーションサイト見本。">
+<meta property="og:image" content="https://ysy-service.com/motion/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ysy-service.com/motion/">
+<link rel="icon" href="/img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;900&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+:root{--bg:#07070A;--fg:#F3F1EC;--mut:#8C8A93;--red:#FF2E3A;--gold:#F5C451;--line:rgba(243,241,236,.12);
+--f-d:'Archivo','Zen Kaku Gothic New',system-ui,sans-serif;--f-b:'Zen Kaku Gothic New','Hiragino Sans',system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:500 15px/1.8 var(--f-b);-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1280px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+.lbl{font:700 11px/1 var(--f-d);letter-spacing:.32em;text-transform:uppercase;color:var(--mut)}
+.lbl i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);margin-right:10px;vertical-align:2px}
+
+/* loader */
+#ld{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center}
+#ld .n{font:900 clamp(80px,20vw,220px)/1 var(--f-d);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#ld .bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--red)}
+#ld .t{position:absolute;bottom:28px;left:0;right:0;text-align:center}
+
+/* cursor */
+.cur,.cur2{position:fixed;left:0;top:0;pointer-events:none;z-index:90;border-radius:50%;mix-blend-mode:difference}
+.cur{width:8px;height:8px;margin:-4px 0 0 -4px;background:#fff}
+.cur2{width:44px;height:44px;margin:-22px 0 0 -22px;border:1px solid #fff;transition:width .3s,height .3s,margin .3s,background .3s}
+.cur2.big{width:96px;height:96px;margin:-48px 0 0 -48px;background:#fff}
+@media (hover:none){.cur,.cur2{display:none}}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;padding-top:env(safe-area-inset-top);mix-blend-mode:difference}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:68px}
+.logo{font:900 18px/1 var(--f-d);letter-spacing:.08em}
+.logo b{color:var(--red);mix-blend-mode:normal}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font:700 12px/1 var(--f-d);letter-spacing:.2em}
+@media (max-width:760px){nav ul{display:none}}
+
+/* hero */
+#hero{position:relative;height:300vh}
+#gl{position:sticky;top:0;width:100%;height:100vh;height:100svh;display:block}
+.hcopy{position:absolute;inset:0;height:100vh;height:100svh;pointer-events:none}
+.hcopy .in{position:absolute;left:0;right:0;bottom:12vh;text-align:center}
+.h1{margin:0;font:900 clamp(56px,13vw,200px)/.86 var(--f-d);letter-spacing:-.045em;text-transform:uppercase}
+.h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.05em}
+.h1 .w span{display:inline-block;transform:translateY(110%)}
+.h1 em{font-style:normal;color:var(--red)}
+.hsub{margin:18px 0 0;font-size:clamp(13px,1.6vw,17px);color:#cfccd4;opacity:0}
+.scrl{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0}
+.scrl i{width:1px;height:44px;background:linear-gradient(var(--fg),transparent);animation:sc 1.6s infinite}
+@keyframes sc{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.stage-cap{position:fixed;left:max(20px,env(safe-area-inset-left));bottom:28px;z-index:5;pointer-events:none;font:700 11px/1.6 var(--f-d);letter-spacing:.28em;color:var(--mut)}
+.stage-cap b{display:block;color:var(--fg);font-size:13px;letter-spacing:.2em}
+
+/* manifesto */
+#mani{padding:22vh 0}
+.mani{margin:0;font:900 clamp(30px,5.6vw,84px)/1.12 var(--f-d);letter-spacing:-.02em;max-width:16em}
+.mani .wd{display:inline-block;opacity:.12;margin-right:.18em}
+.mani-ja{margin:40px 0 0;max-width:34em;color:#bdb9c4;font-size:clamp(14px,1.4vw,17px)}
+
+/* horizontal works */
+#works{position:relative;height:400vh}
+.hz{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.hz-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:4vh;gap:20px}
+.hz-head h2{margin:10px 0 0;font:900 clamp(40px,7vw,104px)/.9 var(--f-d);letter-spacing:-.04em}
+.hz-cnt{font:900 clamp(28px,4vw,56px)/1 var(--f-d);font-variant-numeric:tabular-nums;color:var(--mut)}
+.hz-cnt b{color:var(--fg)}
+.track{display:flex;gap:3vw;padding-left:max(20px,calc((100vw - 1280px)/2 + 20px));will-change:transform}
+.card{position:relative;flex:0 0 auto;width:min(62vw,760px);aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:#111}
+.card .im{position:absolute;inset:-6% -12%;background-size:cover;background-position:center;will-change:transform}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.78))}
+.card .cap{position:absolute;left:24px;right:24px;bottom:20px;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.card .cap h3{margin:0;font:900 clamp(18px,2.2vw,30px)/1.1 var(--f-d)}
+.card .cap span{font:700 11px/1 var(--f-d);letter-spacing:.24em;color:var(--gold);white-space:nowrap}
+.card .no{position:absolute;top:18px;left:22px;z-index:2;font:900 13px/1 var(--f-d);letter-spacing:.2em}
+@media (max-width:760px){.card{width:80vw}}
+
+/* services stack */
+#svc{padding:16vh 0 10vh}
+.svc-h{margin:12px 0 8vh;font:900 clamp(40px,7vw,104px)/.9 var(--f-d);letter-spacing:-.04em}
+.stack{position:relative}
+.sc{position:sticky;top:12vh;min-height:62vh;border-radius:24px;padding:clamp(24px,4vw,56px);margin-bottom:6vh;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;transform-origin:50% 0;overflow:hidden;border:1px solid var(--line)}
+.sc:nth-child(1){background:linear-gradient(135deg,#1b0d10,#3a0f16)}
+.sc:nth-child(2){background:linear-gradient(135deg,#0d1220,#14274a)}
+.sc:nth-child(3){background:linear-gradient(135deg,#1d1608,#4a3510)}
+.sc:nth-child(4){background:linear-gradient(135deg,#0f1a14,#14402a)}
+.sc .k{font:900 clamp(60px,9vw,140px)/.8 var(--f-d);letter-spacing:-.05em;color:rgba(255,255,255,.08)}
+.sc h3{margin:6px 0 14px;font:900 clamp(28px,3.6vw,52px)/1.05 var(--f-d)}
+.sc p{margin:0;max-width:30em;color:#d4d0da}
+.sc ul{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.sc li{font:700 12px/1 var(--f-b);border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:9px 14px}
+.sc .pic{position:relative;height:100%;min-height:300px}
+.sc .pic img{position:absolute;right:0;bottom:-8%;height:112%;width:auto;max-width:none;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
+@media (max-width:760px){.sc{grid-template-columns:1fr;min-height:auto}.sc .pic{min-height:240px}.sc .pic img{right:50%;transform:translateX(50%);height:110%}}
+
+/* hero char */
+#chara{position:relative;padding:14vh 0;overflow:hidden}
+.ch-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px}
+.ch-t{margin:12px 0 0;font:900 clamp(40px,6.4vw,96px)/.92 var(--f-d);letter-spacing:-.04em}
+.ch-t em{font-style:normal;-webkit-text-stroke:1.5px var(--fg);color:transparent}
+.ch-p{margin:24px 0 0;max-width:30em;color:#cfccd4}
+.ch-stage{position:relative;height:min(70vh,640px)}
+.ch-stage img{position:absolute;will-change:transform}
+.ch-stage .a{width:62%;left:20%;top:6%;z-index:3}
+.ch-stage .b{width:34%;left:-2%;top:44%;z-index:2;opacity:.9}
+.ch-stage .c{width:34%;right:-4%;top:2%;z-index:1;opacity:.85}
+.ring{position:absolute;left:50%;top:52%;width:86%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:1px dashed rgba(255,255,255,.18)}
+.ring::before{content:"";position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle,rgba(255,46,58,.35),transparent 65%)}
+@media (max-width:760px){.ch-grid{grid-template-columns:1fr}.ch-stage{height:420px}}
+
+/* stats */
+#stats{padding:10vh 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.st{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.st div{padding:10px 0}
+.st b{display:block;font:900 clamp(44px,6vw,92px)/1 var(--f-d);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.st b small{font-size:.4em;color:var(--red);margin-left:4px}
+.st span{color:var(--mut);font-size:13px}
+@media (max-width:760px){.st{grid-template-columns:1fr 1fr}}
+
+/* marquee */
+.mq{overflow:hidden;padding:5vh 0;white-space:nowrap}
+.mq .row{display:inline-flex;gap:4vw;font:900 clamp(56px,11vw,170px)/1 var(--f-d);letter-spacing:-.04em;text-transform:uppercase;will-change:transform}
+.mq .row span:nth-child(even){-webkit-text-stroke:1.5px var(--fg);color:transparent}
+.mq .row i{font-style:normal;color:var(--red)}
+
+/* cta */
+#cta{padding:16vh 0 12vh;text-align:center}
+.cta-t{margin:14px auto 0;font:900 clamp(44px,9vw,140px)/.9 var(--f-d);letter-spacing:-.045em;max-width:9em}
+.mag{position:relative;display:inline-grid;place-items:center;width:200px;height:200px;border-radius:50%;background:var(--red);color:#fff;margin-top:8vh;font:900 15px/1.3 var(--f-d);letter-spacing:.12em;will-change:transform}
+.mag span{pointer-events:none}
+.cta-sub{margin:40px auto 0;color:var(--mut);max-width:32em}
+footer{border-top:1px solid var(--line);padding:28px 0 calc(28px + env(safe-area-inset-bottom));font-size:12px;color:var(--mut)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--fg)}
+.rv-up{opacity:0;transform:translateY(40px)}
+@media (prefers-reduced-motion:reduce){#hero,#works{height:auto}.track{flex-wrap:wrap}.rv-up{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="ld"><div class="n" id="ldn">0</div><div class="t lbl"><i></i>YSY MOTION — LOADING</div><div class="bar" id="ldb"></div></div>
+<div class="cur"></div><div class="cur2"></div>
+
+<nav><div class="wrap"><a class="logo" href="/">YSY<b>.</b>MOTION</a><ul><li><a href="#works">WORKS</a></li><li><a href="#svc">SERVICE</a></li><li><a href="#cta">CONTACT</a></li></ul></div></nav>
+
+<section id="hero">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="hcopy"><div class="in wrap">
+    <h1 class="h1"><span class="w"><span>Make</span></span> <span class="w"><span>it</span></span> <span class="w"><span><em>move.</em></span></span></h1>
+    <p class="hsub">スクロールで、世界が動き出す。見る人の指を止める「動くホームページ」。</p>
+  </div>
+  <div class="scrl lbl">SCROLL<i></i></div></div>
+</section>
+<div class="stage-cap" id="cap" aria-live="polite"><b>01 — SPHERE</b>12,000 PARTICLES</div>
+
+<section id="mani"><div class="wrap">
+  <span class="lbl"><i></i>Manifesto</span>
+  <p class="mani" id="maniT">Websites should not just sit there. They should breathe, react, and pull people in.</p>
+  <p class="mani-ja rv-up">ホームページは、置いてあるだけの「チラシ」じゃない。スクロールに反応し、指先についてきて、思わず最後まで見てしまう。YSYは、そんな体験ごとデザインします。</p>
+</div></section>
+
+<section id="works">
+  <div class="hz">
+    <div class="wrap hz-head"><div><span class="lbl"><i></i>Selected works</span><h2>Works</h2></div><div class="hz-cnt"><b id="hzn">01</b> / 06</div></div>
+    <div class="track" id="track">
+      <a class="card" href="https://yasuya22.github.io/slashgang-mc/" target="_blank" rel="noopener"><span class="no">01</span><div class="im" style="background-image:url(/img/w-slashgang.webp)"></div><div class="cap"><h3>SLASH GANG MC</h3><span>MOTION SITE</span></div></a>
+      <a class="card" href="https://yasuya22.github.io/slashgang-mc/shop/" target="_blank" rel="noopener"><span class="no">02</span><div class="im" style="background-image:url(/img/w-sglogo.webp)"></div><div class="cap"><h3>SLASH GANG STORE</h3><span>3D STORE</span></div></a>
+      <a class="card" href="https://yasuya22.github.io/yamane-website/" target="_blank" rel="noopener"><span class="no">03</span><div class="im" style="background-image:url(/img/w-yamane.webp)"></div><div class="cap"><h3>Yamane Office</h3><span>CORPORATE</span></div></a>
+      <a class="card" href="https://adachi-oke-tantei.com/" target="_blank" rel="noopener"><span class="no">04</span><div class="im" style="background-image:url(/img/w-oke.webp)"></div><div class="cap"><h3>OKE Detective</h3><span>WEBSITE</span></div></a>
+      <a class="card" href="/#works"><span class="no">05</span><div class="im" style="background-image:url(/img/w-aim.webp)"></div><div class="cap"><h3>AIM Medical Wing</h3><span>BRANDING</span></div></a>
+      <a class="card" href="/#works"><span class="no">06</span><div class="im" style="background-image:url(/img/w-vet72.webp)"></div><div class="cap"><h3>Vet Guide 2027</h3><span>72 PAGES</span></div></a>
+    </div>
+  </div>
+</section>
+
+<section id="svc"><div class="wrap">
+  <span class="lbl"><i></i>What we do</span>
+  <h2 class="svc-h">Services</h2>
+  <div class="stack">
+    <article class="sc"><div><div class="k">01</div><h3>Motion Website</h3><p>スクロール連動のアニメーション、3D、粒子、なめらかな画面切り替え。見る人の記憶に残る「動くホームページ」を作ります。</p><ul><li>スクロール演出</li><li>3D・WebGL</li><li>マイクロインタラクション</li></ul></div><div class="pic"><img src="/img/p-camera.webp" alt="" loading="lazy"></div></article>
+    <article class="sc"><div><div class="k">02</div><h3>Brand &amp; Design</h3><p>ロゴ、キャラクター、エンブレムから、チラシ・パンフレット・72ページの冊子まで。世界観ごと形にします。</p><ul><li>ロゴ</li><li>キャラクター</li><li>販促物</li></ul></div><div class="pic"><img src="/img/p-cool.webp" alt="" loading="lazy"></div></article>
+    <article class="sc"><div><div class="k">03</div><h3>Video &amp; Social</h3><p>PR動画、ショート動画、結婚式ムービー、SNS運用。動く発信で、ファンを増やします。</p><ul><li>PR動画</li><li>ショート動画</li><li>SNS運用</li></ul></div><div class="pic"><img src="/img/p-punch.webp" alt="" loading="lazy"></div></article>
+    <article class="sc"><div><div class="k">04</div><h3>Support &amp; Growth</h3><p>公開してからが本番。更新、Googleマップ、閲覧レポート、改善提案まで、月額で伴走します。</p><ul><li>月額管理</li><li>MEO</li><li>アクセス解析</li></ul></div><div class="pic"><img src="/img/p-thumb.webp" alt="" loading="lazy"></div></article>
+  </div>
+</div></section>
+
+<section id="chara"><div class="wrap ch-grid">
+  <div><span class="lbl"><i></i>The hero</span><h2 class="ch-t">Your <em>problem.</em><br>Our mission.</h2><p class="ch-p">「困った」を聞きつけたら、すぐに出動。町田・中野から、全国・海外まで。マウスを動かすと、ヒーローたちがついてきます。</p></div>
+  <div class="ch-stage" id="chs"><div class="ring"></div><img class="c" src="/img/p-run.webp" alt="" data-d="40"><img class="b" src="/img/p-kick.webp" alt="" data-d="-30"><img class="a" src="/img/p-joy.webp" alt="YSYのヒーローキャラクター" data-d="16"></div>
+</div></section>
+
+<section id="stats"><div class="wrap st">
+  <div><b data-n="9">0<small>社</small></b><span>取引実績</span></div>
+  <div><b data-n="60">0<small>fps</small></b><span>なめらかな動き</span></div>
+  <div><b data-n="3">0<small>か国語</small></b><span>日本語・英語・タイ語</span></div>
+  <div><b data-n="1">0<small>日〜</small></b><span>最短公開</span></div>
+</div></section>
+
+<div class="mq" aria-hidden="true"><div class="row" id="mq"><span>Make it move</span><i>✦</i><span>YSY Motion</span><i>✦</i><span>Make it move</span><i>✦</i><span>YSY Motion</span><i>✦</i><span>Make it move</span><i>✦</i><span>YSY Motion</span><i>✦</i></div></div>
+
+<section id="cta"><div class="wrap">
+  <span class="lbl"><i></i>Let's build</span>
+  <h2 class="cta-t">Ready to move?</h2>
+  <a class="mag" id="mag" href="/#sos"><span>START A<br>PROJECT →</span></a>
+  <p class="cta-sub">このページそのものが見本です。あなたのお店や会社でも、こんな「動くホームページ」を作りませんか？ 相談・お見積りは無料です。</p>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 YSY総合サービス — Motion demo</span><span><a href="/">ysy-service.com</a></span></div></footer>
+
+<script src="lib/gsap.min.js"></script>
+<script src="lib/ScrollTrigger.min.js"></script>
+<script src="lib/lenis.min.js"></script>
+<script type="module">
+import * as THREE from './lib/three.module.min.js';
+gsap.registerPlugin(ScrollTrigger);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MOB=matchMedia('(max-width:760px)').matches;
+
+/* ---------- smooth scroll ---------- */
+let lenis=null;
+if(!RM){lenis=new Lenis({lerp:.09,smoothWheel:true});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(t,{duration:1.6})}}));}
+
+/* ---------- cursor ---------- */
+const c1=document.querySelector('.cur'),c2=document.querySelector('.cur2');let mx=innerWidth/2,my=innerHeight/2;
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;gsap.to(c1,{x:mx,y:my,duration:.1});gsap.to(c2,{x:mx,y:my,duration:.45,ease:'power3'})});
+document.querySelectorAll('a,.card').forEach(el=>{el.addEventListener('mouseenter',()=>c2.classList.add('big'));el.addEventListener('mouseleave',()=>c2.classList.remove('big'))});
+
+/* ---------- particles ---------- */
+const N=MOB?7000:12000;
+const canvas=document.getElementById('gl');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setClearColor(0x07070a,1);
+const scene=new THREE.Scene();const cam=new THREE.PerspectiveCamera(45,1,.1,100);cam.position.set(0,0,MOB?11:8.5);
+function sz(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+// shapes
+const R=()=>Math.random();
+function sphere(){const a=new Float32Array(N*3);for(let i=0;i<N;i++){const u=R()*2-1,t=R()*Math.PI*2,r=2.2*Math.cbrt(.85+R()*.15),s=Math.sqrt(1-u*u);a.set([r*s*Math.cos(t),r*u,r*s*Math.sin(t)],i*3)}return a}
+function heart(){const a=new Float32Array(N*3);for(let i=0;i<N;i++){const t=R()*Math.PI*2,k=Math.sqrt(R());let x=16*Math.pow(Math.sin(t),3),y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);a.set([x*.14*k,y*.14*k+.2,(R()-.5)*.9*(1-k*.6)],i*3)}return a}
+function wave(){const a=new Float32Array(N*3);const s=Math.ceil(Math.sqrt(N));for(let i=0;i<N;i++){const x=(i%s)/s*9-4.5,z=Math.floor(i/s)/s*9-4.5;a.set([x,Math.sin(x*1.3)*.45+Math.cos(z*1.1)*.45-.6,z],i*3)}return a}
+function text(str){const cv=document.createElement('canvas'),W=600,H=220;cv.width=W;cv.height=H;const g=cv.getContext('2d');g.fillStyle='#fff';g.font='900 200px Archivo, Arial Black, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(str,W/2,H/2+8);
+ const d=g.getImageData(0,0,W,H).data,pts=[];for(let y=0;y<H;y+=2)for(let x=0;x<W;x+=2)if(d[(y*W+x)*4+3]>128)pts.push([x,y]);
+ const a=new Float32Array(N*3);for(let i=0;i<N;i++){const p=pts[Math.floor(R()*pts.length)]||[W/2,H/2];a.set([(p[0]-W/2)/W*6.4,-(p[1]-H/2)/W*6.4,(R()-.5)*.35],i*3)}return a}
+const S=[sphere(),heart(),wave(),null];
+const geo=new THREE.BufferGeometry();
+const attrs=['p0','p1','p2','p3'];
+const rnd=new Float32Array(N);for(let i=0;i<N;i++)rnd[i]=R();
+geo.setAttribute('position',new THREE.BufferAttribute(S[0].slice(),3));
+geo.setAttribute('rnd',new THREE.BufferAttribute(rnd,1));
+const mat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+ uniforms:{uT:{value:0},uM:{value:0},uMouse:{value:new THREE.Vector2()},uPR:{value:renderer.getPixelRatio()}},
+ vertexShader:`attribute vec3 p0;attribute vec3 p1;attribute vec3 p2;attribute vec3 p3;attribute float rnd;uniform float uT,uM,uPR;uniform vec2 uMouse;varying float vR;varying float vD;
+ vec3 pick(float m){float s=clamp(m,0.,3.);vec3 a=s<1.?p0:(s<2.?p1:p2);vec3 b=s<1.?p1:(s<2.?p2:p3);float f=fract(s);if(s>=3.){a=p3;b=p3;f=0.;}
+   float k=clamp((f-rnd*.35)/.65,0.,1.);k=k*k*(3.-2.*k);return mix(a,b,k);}
+ void main(){vec3 p=pick(uM);float n=sin(uT*.9+rnd*40.)*.04;p+=normalize(p+0.001)*n;
+  p.xy+=uMouse*.25*(.5+rnd);vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;
+  gl_PointSize=(2.2+rnd*2.6)*uPR*(7./-mv.z);vR=rnd;vD=-mv.z;}`,
+ fragmentShader:`varying float vR;varying float vD;uniform float uM;void main(){vec2 c=gl_PointCoord-.5;float d=length(c);if(d>.5)discard;float a=smoothstep(.5,0.,d);
+  vec3 red=vec3(1.,.18,.23),gold=vec3(.96,.77,.32),white=vec3(.95,.94,.92);vec3 col=mix(white,red,step(.62,vR));col=mix(col,gold,step(.9,vR));
+  gl_FragColor=vec4(col,a*.85);}`});
+const pts=new THREE.Points(geo,mat);pts.frustumCulled=false;scene.add(pts);
+function setShapes(){S[3]=text('YSY');attrs.forEach((k,i)=>geo.setAttribute(k,new THREE.BufferAttribute(S[i],3)))}
+setShapes();
+document.fonts&&document.fonts.ready.then(()=>{S[3]=text('YSY');geo.setAttribute('p3',new THREE.BufferAttribute(S[3],3))});
+const st={m:0,rx:0,ry:0};const mouse=new THREE.Vector2();
+addEventListener('pointermove',e=>{mouse.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight*2-1))});
+const capEl=document.getElementById('cap');const CAPS=['01 — SPHERE','02 — HEART','03 — WAVE','04 — YSY'];let lastCap=-1;
+function loop(t){mat.uniforms.uT.value=t/1000;mat.uniforms.uM.value=st.m;mat.uniforms.uMouse.value.lerp(mouse,.05);
+ pts.rotation.y=t/1000*.12*(1-Math.min(1,Math.max(0,st.m-2)))+st.ry;pts.rotation.x=st.rx;
+ const ci=Math.min(3,Math.round(st.m));if(ci!==lastCap){lastCap=ci;capEl.innerHTML='<b>'+CAPS[ci]+'</b>'+N.toLocaleString()+' PARTICLES'}
+ renderer.render(scene,cam);requestAnimationFrame(loop)}
+sz();addEventListener('resize',sz);requestAnimationFrame(loop);
+gsap.to(st,{m:3,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom 170%',scrub:1}});
+gsap.to(st,{rx:.35,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'60% top',scrub:1}});gsap.to(st,{rx:0,ease:'none',immediateRender:false,scrollTrigger:{trigger:'#hero',start:'60% top',end:'bottom bottom',scrub:1}});
+gsap.to('.hcopy .in',{opacity:0,y:-60,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'20% top',scrub:true}});
+ScrollTrigger.create({trigger:'#hero',start:'top top',end:'bottom 40%',onToggle:s=>gsap.to(capEl,{opacity:s.isActive?1:0,duration:.3})});
+
+/* ---------- loader → intro ---------- */
+const ld={v:0};
+gsap.to(ld,{v:100,duration:RM?.1:1.6,ease:'power2.inOut',onUpdate:()=>{document.getElementById('ldn').textContent=Math.round(ld.v);document.getElementById('ldb').style.width=ld.v+'%'},
+ onComplete(){const tl=gsap.timeline();tl.to('#ld',{yPercent:-100,duration:.9,ease:'power4.inOut'}).set('#ld',{display:'none'})
+  .to('.h1 .w span',{y:0,duration:1.1,stagger:.08,ease:'power4.out'},'-=.3').to('.hsub',{opacity:1,duration:.8},'-=.6').to('.scrl',{opacity:1,duration:.8},'-=.4');gsap.from(pts.scale,{x:.2,y:.2,z:.2,duration:2,ease:'expo.out',delay:.5})}});
+
+/* ---------- manifesto words ---------- */
+const mani=document.getElementById('maniT');mani.innerHTML=mani.textContent.split(' ').map(w=>'<span class="wd">'+w+'</span>').join(' ');
+gsap.to('#maniT .wd',{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:'#mani',start:'top 75%',end:'bottom 45%',scrub:true}});
+gsap.utils.toArray('.rv-up').forEach(el=>gsap.to(el,{opacity:1,y:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 85%'}}));
+
+/* ---------- horizontal works ---------- */
+const track=document.getElementById('track');const cards=gsap.utils.toArray('.card');
+const hz=gsap.to(track,{x:()=>-(track.scrollWidth-innerWidth+40),ease:'none',scrollTrigger:{trigger:'#works',start:'top top',end:'bottom bottom',scrub:1,invalidateOnRefresh:true,
+ onUpdate:s=>{document.getElementById('hzn').textContent=String(Math.min(6,1+Math.floor(s.progress*5.99))).padStart(2,'0');
+  const v=gsap.utils.clamp(-12,12,s.getVelocity()/-300);gsap.to(cards,{skewX:v,duration:.4,overwrite:'auto'})}}});
+cards.forEach(cd=>gsap.fromTo(cd.querySelector('.im'),{xPercent:-8},{xPercent:8,ease:'none',scrollTrigger:{trigger:cd,containerAnimation:hz,start:'left right',end:'right left',scrub:true}}));
+cards.forEach(cd=>{cd.addEventListener('pointermove',e=>{const r=cd.getBoundingClientRect();gsap.to(cd,{rotateY:(e.clientX-r.left)/r.width*10-5,rotateX:-((e.clientY-r.top)/r.height*10-5),transformPerspective:900,duration:.5})});cd.addEventListener('pointerleave',()=>gsap.to(cd,{rotateX:0,rotateY:0,duration:.6}))});
+
+/* ---------- services stack ---------- */
+const scs=gsap.utils.toArray('.sc');
+scs.forEach((s,i)=>{if(i<scs.length-1)gsap.to(s,{scale:.9,opacity:.5,filter:'blur(2px)',ease:'none',scrollTrigger:{trigger:scs[i+1],start:'top bottom',end:'top 12%',scrub:true}});
+ gsap.from(s.querySelector('.pic img'),{yPercent:30,rotate:8,ease:'none',scrollTrigger:{trigger:s,start:'top bottom',end:'top 20%',scrub:true}})});
+
+/* ---------- character parallax ---------- */
+const chs=document.getElementById('chs');
+addEventListener('pointermove',e=>{const dx=e.clientX/innerWidth-.5,dy=e.clientY/innerHeight-.5;chs.querySelectorAll('img').forEach(im=>{const d=+im.dataset.d;gsap.to(im,{x:dx*d,y:dy*d,rotate:dx*d*.12,duration:.8})})});
+gsap.from('#chs img',{y:120,opacity:0,stagger:.12,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:'#chara',start:'top 70%'}});
+gsap.to('.ring',{rotate:360,duration:40,repeat:-1,ease:'none'});
+gsap.to('#chs .a',{y:'-=14',duration:2.4,repeat:-1,yoyo:true,ease:'sine.inOut'});
+
+/* ---------- stats ---------- */
+document.querySelectorAll('[data-n]').forEach(b=>{const sm=b.querySelector('small').outerHTML,o={v:0};ScrollTrigger.create({trigger:b,start:'top 85%',once:true,onEnter:()=>gsap.to(o,{v:+b.dataset.n,duration:1.6,ease:'power2.out',onUpdate:()=>b.innerHTML=Math.round(o.v)+sm})})});
+
+/* ---------- marquee driven by scroll ---------- */
+const mq=document.getElementById('mq');mq.innerHTML+=mq.innerHTML;let mqx=0,dir=1;
+gsap.ticker.add(()=>{const v=lenis?lenis.velocity:0;if(v)dir=v>0?1:-1;mqx-= (1.2+Math.abs(v)*.6)*dir;const w=mq.scrollWidth/2;if(mqx<-w)mqx+=w;if(mqx>0)mqx-=w;mq.style.transform=`translateX(${mqx}px) skewX(${gsap.utils.clamp(-10,10,-v*.6)}deg)`});
+
+/* ---------- magnetic button ---------- */
+const mag=document.getElementById('mag');
+mag.addEventListener('pointermove',e=>{const r=mag.getBoundingClientRect();gsap.to(mag,{x:(e.clientX-r.left-r.width/2)*.4,y:(e.clientY-r.top-r.height/2)*.4,duration:.4})});
+mag.addEventListener('pointerleave',()=>gsap.to(mag,{x:0,y:0,duration:.8,ease:'elastic.out(1,.4)'}));
+gsap.from('.cta-t',{y:80,opacity:0,duration:1.2,ease:'power4.out',scrollTrigger:{trigger:'#cta',start:'top 70%'}});
+addEventListener('load',()=>ScrollTrigger.refresh());
+</script>
+<script id="ysy-stats">(function(){try{
+var U='https://wwurulppgxqhdhakryxv.supabase.co/rest/v1/ysy_pageviews',K='sb_publishable_RTjzMKVTthe8TQYWp05j2w_h3Hie4eR';
+var h=location.hostname;if(!/ysy-service\.com$/.test(h))return;
+var q=location.search;try{if(/[?&]notrack=1/.test(q))localStorage.setItem('ysy_notrack','1');if(/[?&]notrack=0/.test(q))localStorage.removeItem('ysy_notrack');if(localStorage.getItem('ysy_notrack'))return}catch(e){}
+if(navigator.webdriver)return;
+var vid='';try{vid=localStorage.getItem('ysy_vid');if(!vid){vid=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('ysy_vid',vid)}}catch(e){}
+var m=q.match(/[?&]utm_source=([^&]+)/),r='',src='direct';try{r=document.referrer?new URL(document.referrer).hostname:''}catch(e){}
+if(m)src=decodeURIComponent(m[1]).slice(0,40);else if(r&&r.indexOf('ysy-service.com')<0){src=/instagram/.test(r)?'instagram':/line\.me|lin\.ee/.test(r)?'line':/google\./.test(r)?'google':/yahoo\./.test(r)?'yahoo':/bing\./.test(r)?'bing':/tiktok/.test(r)?'tiktok':/facebook|fb\./.test(r)?'facebook':/t\.co$|twitter|x\.com/.test(r)?'x':'other'}else if(r)src='internal';
+var w=Math.min(screen.width||innerWidth,innerWidth||9999),dev=w<700?'sp':w<1100?'tab':'pc';
+function send(ev){try{fetch(U,{method:'POST',keepalive:true,headers:{'apikey':K,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({path:location.pathname.slice(0,200),ref:r.slice(0,120)||null,src:src,device:dev,vid:vid.slice(0,40),lang:(document.documentElement.lang||'').slice(0,8),ev:ev})}).catch(function(){})}catch(e){}}
+send('view');
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var hr=a.getAttribute('href')||'';if(/^tel:/.test(hr))send('tel');else if(/lin\.ee|line\.me/.test(hr))send('line')},true);
+document.addEventListener('submit',function(e){if(e.target&&e.target.tagName==='FORM'&&e.target.querySelector('input[type=email],textarea'))send('form')},true);
+}catch(e){}})();</script></body>
+</html>
