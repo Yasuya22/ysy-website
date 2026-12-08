@@ -1125,7 +1125,7 @@ if(/[?&]sent=1/.test(location.search)){document.addEventListener('DOMContentLoad
  document.body.appendChild(d);setTimeout(function(){d.remove();},9000);
  try{history.replaceState(null,'',location.pathname+location.search.replace(/[?&]sent=1/,'').replace(/^&/,'?')+location.hash)}catch(e){}
 });}
-})();</script><link rel="stylesheet" href="/js/motion-plus.css?v=1"></head>
+})();</script><link rel="stylesheet" href="/js/motion-plus.css?v=2"></head>
 <body>
 
 
@@ -2414,5 +2414,5 @@ function send(ev){try{fetch(U,{method:'POST',keepalive:true,headers:{'apikey':K,
 send('view');
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var hr=a.getAttribute('href')||'';if(/^tel:/.test(hr))send('tel');else if(/lin\.ee|line\.me/.test(hr))send('line')},true);
 document.addEventListener('submit',function(e){if(e.target&&e.target.tagName==='FORM'&&e.target.querySelector('input[type=email],textarea'))send('form')},true);
-}catch(e){}})();</script><script src="/js/motion-plus.js?v=1" defer></script></body>
+}catch(e){}})();</script><script src="/js/motion-plus.js?v=2" defer></script></body>
 </html>

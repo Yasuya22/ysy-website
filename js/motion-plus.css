@@ -21,3 +21,17 @@ html.lenis,html.lenis body{height:auto}
  .wgrid.mp-row>.wcard.wide{flex-basis:540px;width:540px}
  .wgrid.mp-row>.wcard figure{overflow:hidden}
 }
+
+.hero{position:relative}
+.mp-gl{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;mix-blend-mode:screen}
+.hero>.wrap{position:relative;z-index:2}
+.mp-spot{position:relative}
+.mp-spot::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(255,210,31,.28),transparent 60%);z-index:3}
+.mp-spot:hover::after{opacity:1}
+.mp-pow{position:fixed;z-index:10000;pointer-events:none;transform:translate(-50%,-120%);font:900 28px/1 "Bangers","Dela Gothic One",Impact,sans-serif;color:#FFD21F;-webkit-text-stroke:2px #121212;text-shadow:3px 3px 0 #E3261B;letter-spacing:.04em;white-space:nowrap}
+.mp-spark{position:fixed;z-index:9999;pointer-events:none;width:8px;height:8px;margin:-4px 0 0 -4px;background:#FFD21F;border:2px solid #121212;transform:rotate(45deg)}
+.mp-star{position:fixed;z-index:9997;pointer-events:none;width:10px;height:10px;margin:-5px 0 0 -5px;background:#FFD21F;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.mp-wipe{position:fixed;inset:0;z-index:10001;background:#E3261B;display:grid;place-items:center;pointer-events:none;transform:translateY(-100%)}
+.mp-wipe span{font:900 clamp(40px,9vw,110px)/1 "Bangers","Dela Gothic One",Impact,sans-serif;color:#FFD21F;-webkit-text-stroke:3px #121212;letter-spacing:.04em}
+.mp-wipe b{color:#fff;margin-left:.2em}
+.band-in{will-change:transform}
