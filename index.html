@@ -1129,50 +1129,66 @@ if(/[?&]sent=1/.test(location.search)){document.addEventListener('DOMContentLoad
 <body>
 
 
-<div class="intro wait" id="intro" aria-hidden="true">
-  <noscript><style>.intro{display:none!important}</style></noscript>
-  <div class="in-load"><img src="img/logo.webp" alt=""></div>
-  <div class="cam" id="introCam">
-    <div class="in-lines"></div>
-    <!-- 1 boss arrives -->
-    <div class="sc s1"><img class="ikbg" src="img/sc-boss.webp" alt=""><img class="ikb" id="scBoss" src="img/sc-boss.webp" alt=""><i class="zap"></i>
-      <p class="in-cap">最凶の敵、襲来――。</p></div>
-    <!-- 2 hero sorties -->
-    <div class="sc s2"><img class="in-fly2" src="img/fly-front.webp" alt=""></div>
-    <div class="sc s2b"><img class="ikbg" src="img/sc-hero.webp" alt=""><img class="ikb" id="scHero" src="img/sc-hero.webp" alt=""><p class="in-sfx sortie">YSY、出動！</p></div>
-    <!-- 3 face-off -->
-    <div class="sc s3">
-      <div class="vs-p vs-l"><img src="img/n-fist.webp" alt=""></div>
-      <div class="vs-p vs-r"><img src="img/vb-stand.webp" alt=""></div>
-      <i class="vs-seam"></i><p class="vs">VS</p>
-    </div>
-    <!-- 4 punch clash -->
-    <div class="sc s4"><img class="ikbg" src="img/sc-clash.webp" alt=""><img class="ikb" id="scClash" src="img/sc-clash.webp" alt=""><p class="in-sfx hit1">ドガァッ！</p></div>
-    <!-- 5 exchange -->
-    <div class="sc s5"><img class="x-kick" src="img/f-kick-cut.webp" alt=""><img class="x-punch" src="img/vb-punch.webp" alt=""><p class="in-sfx hit2">バキィッ！</p></div>
-    <div class="sc s5b">
-      <div class="ch-p ch-l"><img src="img/f-beam-cut.webp" alt=""></div>
-      <div class="ch-p ch-r"><img src="img/vb-beam.webp" alt=""></div>
-    </div>
-    <!-- 6 beam clash -->
-    <div class="sc s6"><img class="ikbg" src="img/sc-beam.webp" alt=""><img class="ikb" id="scBeam" src="img/sc-beam.webp" alt=""><p class="in-sfx cry1">はああああッ！！</p><p class="in-sfx cry2">いっけぇぇッ！！</p></div>
-    <!-- 7 explosion -->
-    <div class="sc s7"><i class="ex-core"></i><i class="ex-ring r1"></i><i class="ex-ring r2"></i><p class="in-sfx kaboom">ドカァァァン！！</p></div>
-    <!-- 8 logo in the light -->
-    <div class="sc s8"><div class="in-core">
-      <img class="in-crest" src="img/logo.webp" alt="">
-      <p class="in-ysy">YSY</p>
-      <p class="in-sub">総合サービス</p>
-      <p class="in-tag">その「困った」、YSYが出動します。</p>
-    </div></div>
-  </div>
-  <canvas class="in-fx" id="introFx"></canvas>
-  <i class="in-white"></i>
-  <div class="in-ui">
-    <button type="button" class="in-btn in-snd" id="introSnd" tabindex="-1"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="#121212" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 24h12l16-14v44L18 40H6z" fill="#FFD21F"/><path d="M42 24a12 12 0 0 1 0 16M48 16a22 22 0 0 1 0 32" stroke="#E3261B"/></g></svg> 音ありで見る</button>
-    <button type="button" class="in-btn in-skip" id="introSkip" tabindex="-1">SKIP ▶</button>
+<!-- ===== opening v12 (video, ~31s): phone / tablet / pc versions ===== -->
+<style>
+#vintro{position:fixed;inset:0;z-index:200;background:#000;transition:opacity .6s ease}
+#vintro[hidden]{display:none}
+#vintro.out{opacity:0;pointer-events:none}
+#vintro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+#vintro.play video{opacity:1}
+#vintro .vi-load{position:absolute;left:50%;top:50%;width:min(28vw,150px);translate:-50% -50%;opacity:.85;animation:viPulse 1.2s ease-in-out infinite alternate}
+#vintro.play .vi-load{display:none}
+@keyframes viPulse{to{opacity:.35;scale:.94}}
+#vintro .vi-ui{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));display:flex;gap:10px;z-index:2}
+#vintro .vi-tap{display:none;position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:3;padding:16px 28px;border-radius:40px;border:3px solid #fff;background:rgba(200,20,10,.85);color:#fff;font-weight:900;font-size:18px;cursor:pointer}
+#vintro.tap .vi-tap{display:block}
+@media (prefers-reduced-motion:reduce){#vintro{display:none}}
+</style>
+<div class="vintro" id="vintro" hidden aria-hidden="true">
+  <noscript><style>#vintro{display:none!important}</style></noscript>
+  <img class="vi-load" src="img/logo.webp" alt="">
+  <video muted playsinline preload="auto" disablepictureinpicture></video>
+  <button type="button" class="vi-tap">▶ PLAY</button>
+  <div class="vi-ui">
+    <button type="button" class="in-btn in-snd vi-snd"></button>
+    <button type="button" class="in-btn in-skip vi-skip">SKIP ▶</button>
   </div>
 </div>
+<script>
+(function(){
+  var el=document.getElementById('vintro'); if(!el) return;
+  var FORCE=/[?&]intro\b/.test(location.search), seen=false;
+  if(!FORCE) try{ seen=sessionStorage.getItem('ysy-intro')==='1'; }catch(e){}
+  if(seen||matchMedia('(prefers-reduced-motion: reduce)').matches){ el.remove(); return; }
+  document.body.classList.add('intro-on'); el.hidden=false;
+  try{ sessionStorage.setItem('ysy-intro','1'); localStorage.setItem('ysy-intro-at',String(Date.now())); }catch(e){}
+  var L=(document.documentElement.lang||'ja').slice(0,2);
+  var TX={on:{ja:'音ありで見る',en:'Sound on',th:'เปิดเสียง'},off:{ja:'音を消す',en:'Mute',th:'ปิดเสียง'},tap:{ja:'▶ タップして再生',en:'▶ Tap to play',th:'▶ แตะเพื่อเล่น'}};
+  var tx=function(k){ return TX[k][L]||TX[k].ja; };
+  var IC='<svg class="ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="#121212" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 24h12l16-14v44L18 40H6z" fill="#FFD21F"/><path d="M42 24a12 12 0 0 1 0 16M48 16a22 22 0 0 1 0 32" stroke="#E3261B"/></g></svg> ';
+  var v=el.querySelector('video'), snd=el.querySelector('.vi-snd'), sk=el.querySelector('.vi-skip'), tap=el.querySelector('.vi-tap');
+  var r=innerWidth/innerHeight, kind=r<.8?'phone':(r<1.5?'tablet':'pc');
+  v.src='/vid/opening-'+kind+'.mp4';
+  snd.innerHTML=IC+tx('on'); tap.textContent=tx('tap');
+  var fin=false, guard=0;
+  function done(){
+    if(fin) return; fin=true; clearTimeout(guard);
+    el.classList.add('out'); document.body.classList.remove('intro-on');
+    setTimeout(function(){ try{ v.pause(); v.removeAttribute('src'); v.load(); }catch(e){} el.remove(); },700);
+    if(FORCE){ var b=document.createElement('button'); b.type='button'; b.textContent=({ja:'▶ もう一度見る',en:'▶ Watch again',th:'▶ ดูอีกครั้ง'})[L]||'▶ もう一度見る';
+      b.style.cssText='position:fixed;left:50%;top:50%;translate:-50% -50%;z-index:300;padding:18px 30px;font-size:20px;font-weight:900;border-radius:40px;border:4px solid #111;background:#ffd60a;color:#111;box-shadow:5px 5px 0 #e11d2e;cursor:pointer';
+      b.onclick=function(){ location.reload(); }; document.body.appendChild(b); }
+  }
+  function play(){ var p=v.play(); if(p&&p.catch) p.catch(function(){ el.classList.add('tap'); }); }
+  guard=setTimeout(function(){ if(!el.classList.contains('play')) done(); },7000); // slow network: go straight to the site
+  v.addEventListener('playing',function(){ el.classList.remove('tap'); el.classList.add('play'); clearTimeout(guard); guard=setTimeout(done,40000); });
+  v.addEventListener('ended',done); v.addEventListener('error',done);
+  sk.addEventListener('click',done);
+  tap.addEventListener('click',function(){ clearTimeout(guard); play(); });
+  snd.addEventListener('click',function(){ v.muted=!v.muted; if(!v.muted){ v.volume=1; play(); } snd.innerHTML=IC+tx(v.muted?'on':'off'); snd.classList.toggle('snd-on',!v.muted); });
+  play();
+})();
+</script>
 <nav class="cta-bar" id="ctaBar" aria-label="お問い合わせ">
   <a class="cta-line" href="https://line.me/R/ti/p/@ysy_service" target="_blank" rel="noopener"><span class="cta-ic" aria-hidden="true"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="#121212" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12h40a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H26l-12 10v-10H8a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z" fill="#06C755"/><circle cx="18" cy="28" r="3" fill="#FFFFFF"/><circle cx="28" cy="28" r="3" fill="#FFFFFF"/><circle cx="38" cy="28" r="3" fill="#FFFFFF"/><path d="M52 6l6-4M56 14l7-1" stroke="#E3261B"/></g></svg></span>LINEで相談</a>
   <a class="cta-tel" href="tel:08055260047"><span class="cta-ic" aria-hidden="true"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="#121212" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l10 2 4 12-6 5c3 7 9 13 16 16l5-6 12 4 2 10c-2 6-8 9-14 8C24 54 10 40 6 20c-1-6 2-12 8-14z" fill="#E3261B"/><path d="M40 8a16 16 0 0 1 16 16M40 16a8 8 0 0 1 8 8" stroke="#121212"/></g></svg></span>電話する</a>
