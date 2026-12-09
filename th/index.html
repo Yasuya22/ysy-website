@@ -1745,7 +1745,7 @@ window.CAMP_OVER=Date.now()>new Date('2027-04-01T00:00:00+09:00').getTime(); if(
 
 
 
-  /* ===== original BGM + sound effects (Web Audio, generated in the page) ===== */
+  /* ===== BGM (YSY Hero Anthem mp3) + sound effects (Web Audio) ===== */
   window.YSYsnd=(function(){
     const btn=document.getElementById('sndBtn'); if(!btn) return {fx(){}};
     btn.classList.add('hint');
@@ -1792,14 +1792,15 @@ window.CAMP_OVER=Date.now()>new Date('2027-04-01T00:00:00+09:00').getTime(); if(
         nextT+=SPB; step++;
       }
     }
-    function start(){ if(!ac) init(); ac.resume(); nextT=ac.currentTime+.05; step=0; musicGain.gain.cancelScheduledValues(ac.currentTime); musicGain.gain.setValueAtTime(.32,ac.currentTime); timer=setInterval(schedule,60); schedule(); }
-    function stop(){ clearInterval(timer); timer=null; if(ac){ musicGain.gain.setTargetAtTime(0,ac.currentTime,.05); } }
+    let BG=null; // BGM: YSY Hero Anthem (mp3, loops)
+    function start(){ if(!ac) init(); ac.resume(); if(!BG){ BG=new Audio('/snd/ysy-hero-anthem.mp3'); BG.loop=true; BG.preload='auto'; BG.volume=.55; } const p=BG.play(); if(p&&p.catch) p.catch(()=>{}); }
+    function stop(){ if(BG) BG.pause(); }
     btn.addEventListener('click',()=>{
       on=!on; btn.classList.remove('hint'); btn.setAttribute('aria-pressed',on); btn.setAttribute('aria-label',T(on?'BGMを止める':'BGMを再生する'));
       btn.querySelector('b').textContent=on?'ON':'OFF';
       try{ on?start():stop(); }catch(e){ on=false; btn.setAttribute('aria-pressed','false'); btn.querySelector('b').textContent='OFF'; }
     });
-    document.addEventListener('visibilitychange',()=>{ if(!ac) return; if(document.hidden) ac.suspend(); else if(on) ac.resume(); });
+    document.addEventListener('visibilitychange',()=>{ if(document.hidden){ if(ac) ac.suspend(); if(BG) BG.pause(); } else if(on){ if(ac) ac.resume(); if(BG){ const p=BG.play(); if(p&&p.catch) p.catch(()=>{}); } } });
     // sound effects: only while sound is on
     function fx(kind){
       if(!on||!ac) return; const t=ac.currentTime;
