@@ -1171,7 +1171,7 @@ if(/[?&]sent=1/.test(location.search)){document.addEventListener('DOMContentLoad
   var IC='<svg class="ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="#121212" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 24h12l16-14v44L18 40H6z" fill="#FFD21F"/><path d="M42 24a12 12 0 0 1 0 16M48 16a22 22 0 0 1 0 32" stroke="#E3261B"/></g></svg> ';
   var v=el.querySelector('video'), snd=el.querySelector('.vi-snd'), sk=el.querySelector('.vi-skip'), tap=el.querySelector('.vi-tap');
   var r=innerWidth/innerHeight, kind=r<.8?'phone':(r<1.5?'tablet':'pc');
-  v.src='/vid/opening-'+kind+'.mp4';
+  v.src='/vid/opening-'+kind+'.mp4?v=16';
   tap.textContent=tx('tap'); v.muted=false; v.volume=1;
   function sndUI(){ snd.innerHTML=IC+tx(v.muted?'on':'off'); snd.classList.toggle('snd-on',!v.muted); } sndUI(); v.addEventListener('volumechange',sndUI);
   var fin=false, guard=0;
