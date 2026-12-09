@@ -1793,13 +1793,24 @@ window.CAMP_OVER=Date.now()>new Date('2027-04-01T00:00:00+09:00').getTime(); if(
       }
     }
     let BG=null; // BGM: YSY Hero Anthem (mp3, loops)
-    function start(){ if(!ac) init(); ac.resume(); if(!BG){ BG=new Audio('/snd/ysy-hero-anthem.mp3'); BG.loop=true; BG.preload='auto'; BG.volume=.55; } const p=BG.play(); if(p&&p.catch) p.catch(()=>{}); }
+    function start(){ if(!ac) init(); ac.resume(); if(!BG){ BG=new Audio('/snd/ysy-hero-anthem.mp3'); BG.loop=true; BG.preload='auto'; BG.volume=.55; } return BG.play(); }
     function stop(){ if(BG) BG.pause(); }
+    function ui(v){ on=v; btn.classList.remove('hint'); btn.setAttribute('aria-pressed',v); btn.setAttribute('aria-label',T(v?'BGMを止める':'BGMを再生する')); btn.querySelector('b').textContent=v?'ON':'OFF'; }
+    let pref=null; try{ pref=localStorage.getItem('ysy-bgm'); }catch(e){}
     btn.addEventListener('click',()=>{
-      on=!on; btn.classList.remove('hint'); btn.setAttribute('aria-pressed',on); btn.setAttribute('aria-label',T(on?'BGMを止める':'BGMを再生する'));
-      btn.querySelector('b').textContent=on?'ON':'OFF';
-      try{ on?start():stop(); }catch(e){ on=false; btn.setAttribute('aria-pressed','false'); btn.querySelector('b').textContent='OFF'; }
+      const v=!on; ui(v); try{ localStorage.setItem('ysy-bgm',v?'on':'off'); }catch(e){} pref=v?'on':'off';
+      try{ if(v){ const pr=start(); if(pr&&pr.catch) pr.catch(()=>ui(false)); } else stop(); }catch(e){ ui(false); }
     });
+    /* BGM plays by default (unless the visitor turned it off). Browsers only allow sound after a tap/click/key,
+       so if autoplay is blocked it starts on the first interaction. Waits until the opening has finished. */
+    function autoStart(){
+      if(pref==='off'||on||document.body.classList.contains('intro-on')) return;
+      try{ const pr=start(); ui(true); if(pr&&pr.catch) pr.catch(()=>{ ui(false); if(BG) BG.pause(); }); }catch(e){ ui(false); }
+    }
+    const kick1=e=>{ if(btn.contains(e.target)) return; if(!on) autoStart(); if(on){ ['pointerdown','keydown','touchend'].forEach(k=>removeEventListener(k,kick1,true)); } };
+    ['pointerdown','keydown','touchend'].forEach(k=>addEventListener(k,kick1,true));
+    new MutationObserver(()=>{ if(!document.body.classList.contains('intro-on')) autoStart(); }).observe(document.body,{attributes:true,attributeFilter:['class']});
+    if(document.readyState==='complete') setTimeout(autoStart,400); else addEventListener('load',()=>setTimeout(autoStart,400));
     document.addEventListener('visibilitychange',()=>{ if(document.hidden){ if(ac) ac.suspend(); if(BG) BG.pause(); } else if(on){ if(ac) ac.resume(); if(BG){ const p=BG.play(); if(p&&p.catch) p.catch(()=>{}); } } });
     // sound effects: only while sound is on
     function fx(kind){
