@@ -1142,12 +1142,15 @@ if(/[?&]sent=1/.test(location.search)){document.addEventListener('DOMContentLoad
 #vintro .vi-ui{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));display:flex;gap:10px;z-index:2}
 #vintro .vi-tap{display:none;position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:3;padding:16px 28px;border-radius:40px;border:3px solid #fff;background:rgba(200,20,10,.85);color:#fff;font-weight:900;font-size:18px;cursor:pointer}
 #vintro.tap .vi-tap{display:block}
+#vintro.tap .vi-load{top:40%;animation:none;opacity:1}
+#vintro.tap .vi-tap{top:auto;bottom:30%;translate:-50% 0;font-size:20px;padding:18px 34px}
+#vintro.tap .vi-snd{display:none}
 @media (prefers-reduced-motion:reduce){#vintro{display:none}}
 </style>
 <div class="vintro" id="vintro" hidden aria-hidden="true">
   <noscript><style>#vintro{display:none!important}</style></noscript>
   <img class="vi-load" src="img/logo.webp" alt="">
-  <video muted playsinline preload="auto" disablepictureinpicture></video>
+  <video playsinline preload="auto" disablepictureinpicture></video>
   <button type="button" class="vi-tap">▶ PLAY</button>
   <div class="vi-ui">
     <button type="button" class="in-btn in-snd vi-snd"></button>
@@ -1163,13 +1166,14 @@ if(/[?&]sent=1/.test(location.search)){document.addEventListener('DOMContentLoad
   document.body.classList.add('intro-on'); el.hidden=false;
   try{ sessionStorage.setItem('ysy-intro','1'); localStorage.setItem('ysy-intro-at',String(Date.now())); }catch(e){}
   var L=(document.documentElement.lang||'ja').slice(0,2);
-  var TX={on:{ja:'音ありで見る',en:'Sound on',th:'เปิดเสียง'},off:{ja:'音を消す',en:'Mute',th:'ปิดเสียง'},tap:{ja:'▶ タップして再生',en:'▶ Tap to play',th:'▶ แตะเพื่อเล่น'}};
+  var TX={on:{ja:'音ありで見る',en:'Sound on',th:'เปิดเสียง'},off:{ja:'音を消す',en:'Mute',th:'ปิดเสียง'},tap:{ja:'▶ スタート（音が出ます）',en:'▶ Start (with sound)',th:'▶ เริ่ม (มีเสียง)'}};
   var tx=function(k){ return TX[k][L]||TX[k].ja; };
   var IC='<svg class="ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="#121212" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 24h12l16-14v44L18 40H6z" fill="#FFD21F"/><path d="M42 24a12 12 0 0 1 0 16M48 16a22 22 0 0 1 0 32" stroke="#E3261B"/></g></svg> ';
   var v=el.querySelector('video'), snd=el.querySelector('.vi-snd'), sk=el.querySelector('.vi-skip'), tap=el.querySelector('.vi-tap');
   var r=innerWidth/innerHeight, kind=r<.8?'phone':(r<1.5?'tablet':'pc');
   v.src='/vid/opening-'+kind+'.mp4';
-  snd.innerHTML=IC+tx('on'); tap.textContent=tx('tap');
+  tap.textContent=tx('tap'); v.muted=false; v.volume=1;
+  function sndUI(){ snd.innerHTML=IC+tx(v.muted?'on':'off'); snd.classList.toggle('snd-on',!v.muted); } sndUI(); v.addEventListener('volumechange',sndUI);
   var fin=false, guard=0;
   function done(){
     if(fin) return; fin=true; clearTimeout(guard);
@@ -1179,13 +1183,15 @@ if(/[?&]sent=1/.test(location.search)){document.addEventListener('DOMContentLoad
       b.style.cssText='position:fixed;left:50%;top:50%;translate:-50% -50%;z-index:300;padding:18px 30px;font-size:20px;font-weight:900;border-radius:40px;border:4px solid #111;background:#ffd60a;color:#111;box-shadow:5px 5px 0 #e11d2e;cursor:pointer';
       b.onclick=function(){ location.reload(); }; document.body.appendChild(b); }
   }
-  function play(){ var p=v.play(); if(p&&p.catch) p.catch(function(){ el.classList.add('tap'); }); }
+  var gate=0;
+  function play(){ var p=v.play(); if(p&&p.catch) p.catch(function(){ // browser blocked sound autoplay: ask for one tap
+    if(v.muted) return; el.classList.add('tap'); clearTimeout(guard); clearTimeout(gate); gate=setTimeout(function(){ v.muted=true; play(); },12000); }); }
   guard=setTimeout(function(){ if(!el.classList.contains('play')) done(); },7000); // slow network: go straight to the site
-  v.addEventListener('playing',function(){ el.classList.remove('tap'); el.classList.add('play'); clearTimeout(guard); guard=setTimeout(done,40000); });
+  v.addEventListener('playing',function(){ clearTimeout(gate); el.classList.remove('tap'); el.classList.add('play'); clearTimeout(guard); guard=setTimeout(done,40000); });
   v.addEventListener('ended',done); v.addEventListener('error',done);
   sk.addEventListener('click',done);
-  tap.addEventListener('click',function(){ clearTimeout(guard); play(); });
-  snd.addEventListener('click',function(){ v.muted=!v.muted; if(!v.muted){ v.volume=1; play(); } snd.innerHTML=IC+tx(v.muted?'on':'off'); snd.classList.toggle('snd-on',!v.muted); });
+  tap.addEventListener('click',function(){ clearTimeout(guard); clearTimeout(gate); v.muted=false; v.volume=1; play(); });
+  snd.addEventListener('click',function(){ v.muted=!v.muted; if(!v.muted){ v.volume=1; play(); } });
   play();
 })();
 </script>
