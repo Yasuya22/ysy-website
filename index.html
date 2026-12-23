@@ -1353,7 +1353,7 @@ if(/[?&]sent=1/.test(location.search)){document.addEventListener('DOMContentLoad
         <div class="hp" role="meter" aria-label="怪人の体力" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i></i></div>
         <p class="vline" id="foeLine">「締め切りは明日だぞ〜！」</p>
       </div>
-      <img class="atk" id="atk" src="img/f-kick-cut.webp" alt="" aria-hidden="true">
+      <img class="atk" id="atk" src="img/f-kick-full.webp" alt="" aria-hidden="true">
       <span class="eyebeam" id="eyebeam" aria-hidden="true"></span><span class="eyebeam" id="eyebeam2" aria-hidden="true"></span><span class="eyeglow" id="eg1" aria-hidden="true"></span><span class="eyeglow" id="eg2" aria-hidden="true"></span>
       <span class="impact" id="impact" aria-hidden="true"></span>
       <span class="hit-sfx" id="hitSfx" aria-hidden="true"></span>
@@ -1971,11 +1971,11 @@ window.CAMP_OVER=Date.now()>new Date('2027-04-01T00:00:00+09:00').getTime(); if(
     const hero=$('bHero'), atk=$('atk'), imp=$('impact'), eb=$('eyebeam'), eb2=$('eyebeam2'), eg1=$('eg1'), eg2=$('eg2'), sfx=$('hitSfx'), msg=$('battleMsg'), vic=$('victory'), foe=$('foe'), foeImg=$('foeImg'), btn=$('mvBtn'), wo=$('whiteout');
     const hpEl=foe.querySelector('.hp'), qs=[...arena.querySelectorAll('.queue li')];
     const R=[
-      {name:'シメキリ大魔王',img:'img/v-stone.webp',line:'「締め切りは明日だぞ〜！」',move:'スピード制作キック！',kind:'kick',src:'img/f-kick-cut.webp',sfx:'ドカーン！',win:'スピード制作で、締め切りに余裕で間に合った！'},
+      {name:'シメキリ大魔王',img:'img/v-stone.webp',line:'「締め切りは明日だぞ〜！」',move:'スピード制作キック！',kind:'kick',src:'img/f-kick-full.webp',sfx:'ドカーン！',win:'スピード制作で、締め切りに余裕で間に合った！'},
       {name:'テマカカリ兵長',img:'img/v-soldier.webp',line:'「面倒な作業を撃ち込んでやる〜！」',move:'まとめて代行パンチ！',kind:'punch',src:'img/f-punch-cut.webp',sfx:'ズドン！',win:'面倒な作業は、まとめてYSYにおまかせ！'},
       {name:'キャクゼロ魔人',img:'img/v-flame.webp',line:'「客足を燃やし尽くしてやる〜！」',move:'とどめの必殺 YSYビーム！！',kind:'beam',src:'img/f-beam-cut.webp',sfx:'ビビビーッ！',win:'集客の力で、お客さんが戻ってきた！'}
     ];
-    const PT={kick:[.998,.33],punch:[.003,.52],beam:[.58,.24]}, EYE2=[.71,.222];
+    const PT={kick:[.906,.484],punch:[.003,.52],beam:[.58,.24]}, EYE2=[.71,.222];
     R.forEach(r=>{[r.img,r.src].forEach(u=>{const i=new Image(); i.src=u;});});
     const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
     let n=0, busy=false, msgFn=()=>T('怪人たちが現れた！ まずはシメキリ大魔王だ！');
@@ -2006,11 +2006,11 @@ window.CAMP_OVER=Date.now()>new Date('2027-04-01T00:00:00+09:00').getTime(); if(
         const H=ar.height, Wd=ar.width, mobile=innerWidth<=640;
         const tx=fw.left-ar.left+fw.width*.5, ty=fw.top-ar.top+fw.height*.4;
         const nat=atk.naturalWidth/atk.naturalHeight;
-        let h=r.kind==='kick'?H*(mobile?.46:.64):r.kind==='beam'?H*(mobile?.44:.82):H*(mobile?.52:.82), w=h*nat;
+        let h=r.kind==='kick'?H*(mobile?.46:.8):r.kind==='beam'?H*(mobile?.44:.82):H*(mobile?.52:.82), w=h*nat;
         if(w>Wd*(mobile?.9:.62)){ w=Wd*(mobile?.9:.62); h=w/nat; }
         atk.style.width=w+'px'; atk.style.height=h+'px';
         const p=PT[r.kind]; let L,T;
-        if(r.kind==='kick'){ L=tx-fw.width*.12-p[0]*w; T=ty-p[1]*h; }
+        if(r.kind==='kick'){ L=tx-fw.width*.3-p[0]*w; T=ty-p[1]*h; }
         else if(r.kind==='punch'){ L=tx+fw.width*.15-p[0]*w; T=ty-p[1]*h; }
         else { L=mobile?-w*.06:Wd*.01; T=H-h-(mobile?4:H*.02); }
         if(mobile&&r.kind!=='beam'){ T=H-h-4; L=r.kind==='kick'?Math.max(0,tx-w*.95):Math.min(Wd-w,tx-w*.05); }
